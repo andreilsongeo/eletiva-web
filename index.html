@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eletiva WEB — Demonstração</title>
+<style>
+  :root{--verde:#379f7a;--verde2:#2b7d5f;--claro:#e0fbac;--fundo:#f4f7f2;--texto:#1f1c0d;--cinza:#5b6257;--borda:#d8e2d2;--erro:#b3261e;--aviso:#8a6d00}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto)}
+  .oculto{display:none !important}
+  header.topo{background:#fff;border-bottom:1px solid var(--borda);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+  .selo{font-size:11px;font-weight:700;background:var(--claro);border:1px solid var(--verde);color:var(--verde2);border-radius:999px;padding:2px 10px}
+  .espaco{flex:1}
+  main{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+  .cartao{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .centro{max-width:560px;margin:24px auto}
+  h1{font-size:22px;margin:0 0 6px} h2{font-size:18px;margin:0 0 10px} h3{font-size:15px;margin:14px 0 6px}
+  p{line-height:1.45} .miudo{font-size:13px;color:var(--cinza)}
+  label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--cinza);margin:12px 0 4px}
+  input,select,textarea{width:100%;padding:10px;border:1px solid #c4cfc0;border-radius:9px;font-size:15px;background:#fff;color:var(--texto)}
+  textarea{min-height:74px}
+  button{cursor:pointer;border:0;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:700;background:var(--verde);color:#fff}
+  button:hover{background:var(--verde2)} button:disabled{background:#b9c4b4;cursor:not-allowed}
+  button.secundario{background:#fff;color:var(--verde2);border:1px solid var(--verde)}
+  button.perigo{background:#fff;color:var(--erro);border:1px solid var(--erro)}
+  button.pequeno{padding:5px 10px;font-size:12px}
+  .abas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .abas button{background:#fff;color:var(--cinza);border:1px solid var(--borda)}
+  .abas button.ativa{background:var(--verde);color:#fff;border-color:var(--verde)}
+  .papeis{display:flex;gap:8px;flex-wrap:wrap}
+  .papeis button{background:#fff;color:var(--verde2);border:2px solid var(--verde)}
+  .papeis button.ativa{background:var(--verde);color:#fff}
+  .erro{background:#fdecea;border:1px solid var(--erro);color:var(--erro);border-radius:9px;padding:10px;margin-top:12px;font-size:14px}
+  .ok{background:#eaf7ee;border:1px solid var(--verde);color:var(--verde2);border-radius:9px;padding:10px;margin-top:12px;font-size:14px}
+  .aviso{background:#fff8e1;border:1px solid #e3c878;color:var(--aviso);border-radius:9px;padding:10px;margin-top:12px;font-size:14px}
+  .demonstracao{background:#eef6e9;border:1px solid var(--verde);border-radius:14px;padding:14px 18px;margin-bottom:16px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .eletiva{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+  .eletiva.escolhida{border-color:var(--verde);box-shadow:0 0 0 2px var(--claro)}
+  .etiqueta{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;background:#eef6e9;color:var(--verde2);border-radius:999px;padding:2px 9px}
+  .etiqueta.espera{background:#fff8e1;color:var(--aviso)} .etiqueta.falhou{background:#fdecea;color:var(--erro)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--borda);padding:8px 6px;text-align:left;vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;color:var(--cinza)}
+  .rolagem{overflow-x:auto}
+  .linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .linha>*{flex:0 1 auto} .cresce{flex:1 1 200px}
+  .modalFundo{position:fixed;inset:0;background:rgba(20,30,20,.55);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto}
+  .modal{background:#fff;border-radius:14px;max-width:760px;width:100%;padding:20px;margin:auto}
+  .checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .checks label{display:flex;align-items:center;gap:6px;text-transform:none;font-size:14px;font-weight:600;color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:6px 12px;margin:0;cursor:pointer}
+  .checks input{width:auto}
+  .emailSimulado{border:1px dashed var(--verde);border-radius:12px;padding:14px;margin-top:14px;background:#fbfff7}
+  .emailSimulado pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.5;margin:8px 0 0}
+  footer.colaboracao{font-size:12px;color:var(--cinza);text-align:center;padding:18px}
+  footer.colaboracao a{color:var(--verde2)}
+  @media (max-width:560px){main{padding:12px 10px 50px}button{padding:10px 12px}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div>
+    <strong id="nomeEscolaTopo">Escola de Exemplo</strong><br>
+    <span class="selo">Eletiva WEB · demonstração</span>
+  </div>
+  <div class="espaco"></div>
+  <span id="quemEsta" class="miudo"></span>
+</header>
+
+<main>
+  <div class="demonstracao">
+    <div class="linha">
+      <div class="cresce">
+        <strong>Demonstração com dados fictícios.</strong>
+        <span class="miudo">Nada sai do seu navegador: não há conta, servidor nem salvamento
+        em servidor. Para guardar o que você mexer, baixe o backup em JSON e abra-o depois.
+        A versão instalada de verdade mora na planilha da própria escola.</span>
+      </div>
+    </div>
+    <div class="linha" style="margin-top:10px">
+      <span class="papeis" role="group" aria-label="Papel na demonstração">
+        <button id="btnPapelEstudante" class="ativa">Ver como estudante</button>
+        <button id="btnPapelCoordenacao">Ver como coordenação</button>
+      </span>
+      <span class="espaco"></span>
+      <button id="btnBaixarBackup" class="secundario pequeno">Baixar backup (JSON)</button>
+      <button id="btnAbrirBackup" class="secundario pequeno">Abrir backup</button>
+      <input id="arquivoBackup" type="file" accept="application/json,.json" class="oculto">
+      <button id="btnRecomecar" class="perigo pequeno">Recomeçar a demonstração</button>
+    </div>
+    <div id="erroGeral" class="erro oculto"></div>
+    <div id="okGeral" class="ok oculto"></div>
+  </div>
+
+  <!-- ======== ESTUDANTE: ENTRADA E CONSULTA ======== -->
+  <section id="telaEntradaEstudante" class="cartao centro">
+    <div class="abas" role="tablist">
+      <button id="abaEstudante" class="ativa">Sou estudante</button>
+      <button id="abaComprovante">Consultar comprovante</button>
+    </div>
+
+    <div id="formEstudante">
+      <h1>Inscrição em eletivas</h1>
+      <p class="miudo">Entre com seu RA de exemplo. Você verá só as eletivas da sua turma
+        e escolherá por ordem de prioridade. Na versão instalada, a entrada também
+        confere o e-mail institucional cadastrado.</p>
+      <div id="avisoFechado" class="aviso oculto">As inscrições estão fechadas no momento.
+        Você ainda pode consultar seu comprovante na aba ao lado.</div>
+      <label for="estRa">Registro Acadêmico (RA)</label>
+      <input id="estRa" autocomplete="off" inputmode="numeric">
+      <label for="estEmail">E-mail institucional (opcional na demonstração)</label>
+      <input id="estEmail" type="email" autocomplete="email" placeholder="seu.nome@escola.exemplo">
+      <p class="miudo">Sem e-mail cadastrado? Entre só com o RA — a inscrição vale do mesmo
+        jeito e o protocolo guarda a consulta. Para ver a falha de envio, informe um
+        e-mail inválido ou marque “simular falha” ao confirmar.</p>
+      <p><button id="btnEntrarEstudante" style="width:100%">Entrar</button></p>
+      <h3>Experimente com um RA de exemplo</h3>
+      <div id="rasExemplo" class="linha"></div>
+    </div>
+
+    <div id="formComprovante" class="oculto">
+      <h1>Consultar comprovante</h1>
+      <p class="miudo">Informe o RA e o protocolo recebido ao se inscrever.</p>
+      <label for="compRa">Registro Acadêmico (RA)</label>
+      <input id="compRa" autocomplete="off" inputmode="numeric">
+      <label for="compProtocolo">Protocolo</label>
+      <input id="compProtocolo" autocomplete="off" placeholder="ELT-XXXXXXXX">
+      <p><button id="btnConsultar" style="width:100%">Consultar</button></p>
+      <p class="miudo">Exemplo já inscrito:
+        <button id="btnExemploConsulta" class="secundario pequeno">preencher RA 2026001 · ELT-DEMO0001</button></p>
+      <div id="resultadoComprovante"></div>
+    </div>
+
+    <div id="erroEntrada" class="erro oculto"></div>
+  </section>
+
+  <!-- ======== ESTUDANTE: ESCOLHA ======== -->
+  <section id="telaEstudante" class="oculto">
+    <div class="cartao">
+      <div class="linha">
+        <h1 id="olaEstudante" class="cresce">Olá!</h1>
+        <button id="btnTrocarEstudante" class="secundario pequeno">Trocar de estudante</button>
+      </div>
+      <p id="instrucaoEstudante" class="miudo"></p>
+      <div id="barraPrioridades" class="oculto">
+        <h3>Suas prioridades</h3>
+        <div id="listaPrioridades" class="linha"></div>
+        <label class="linha" style="text-transform:none;font-size:14px;color:var(--texto)">
+          <input id="simularFalhaEstudante" type="checkbox" style="width:auto">
+          Simular falha no envio do e-mail (só na demonstração)
+        </label>
+        <p><button id="btnConfirmarInscricao" disabled>Confirmar inscrição</button></p>
+        <p class="miudo">A inscrição registra suas prioridades e <strong>não garante vaga na hora</strong>:
+          depois do prazo, a coordenação faz a alocação respeitando as vagas de cada eletiva,
+          primeiro as 1ªs prioridades, depois as 2ªs, depois as 3ªs.</p>
+      </div>
+      <div id="erroEstudante" class="erro oculto"></div>
+    </div>
+    <div id="comprovanteEstudante"></div>
+    <div id="gradeEletivas" class="grade"></div>
+  </section>
+
+  <!-- ======== COORDENAÇÃO ======== -->
+  <section id="telaAdmin" class="oculto">
+    <div class="abas">
+      <button data-aba="inscricoes" class="ativa">Inscrições</button>
+      <button data-aba="alocacao">Alocação</button>
+      <button data-aba="eletivas">Eletivas</button>
+      <button data-aba="estudantes">Estudantes</button>
+      <button data-aba="relatorios">Relatórios</button>
+      <button data-aba="config">Configurações</button>
+    </div>
+    <div id="erroAdmin" class="erro oculto"></div>
+    <div id="okAdmin" class="ok oculto"></div>
+
+    <div id="aba-inscricoes" class="cartao">
+      <div class="linha"><h2 class="cresce">Inscrições</h2>
+        <button id="btnCsv" class="secundario pequeno">Exportar CSV</button></div>
+      <p class="miudo" id="resumoInscricoes"></p>
+      <p class="miudo">As inscrições marcadas como <span class="etiqueta espera">exemplo</span>
+        já vêm na demonstração. O e-mail aqui é simulado: “enviado”, “falhou” ou “sem e-mail”
+        mostram o que a coordenação veria na versão instalada.</p>
+      <label class="linha" style="text-transform:none;font-size:14px;color:var(--texto)">
+        <input id="simularFalhaReenvio" type="checkbox" style="width:auto">
+        Simular falha no próximo reenvio (só na demonstração)
+      </label>
+      <div class="rolagem"><table>
+        <thead><tr><th>Protocolo</th><th>Estudante</th><th>Prioridades</th><th>Situação</th><th>E-mail</th><th>Ações</th></tr></thead>
+        <tbody id="corpoInscricoes"></tbody>
+      </table></div>
+    </div>
+
+    <div id="aba-alocacao" class="cartao oculto">
+      <h2>Alocação das vagas</h2>
+      <p class="miudo">A inscrição só registra prioridades. A alocação distribui as vagas em
+        rodadas: primeiro a 1ª prioridade de todos (na ordem de inscrição), depois a 2ª de quem
+        não alocou, depois a 3ª. Quem não couber fica em lista de espera, na ordem.
+        A prévia não grava nada. Executar recalcula do zero — inclusive desfaz remanejamentos manuais.</p>
+      <div class="linha">
+        <button id="btnPrevia" class="secundario">Ver prévia</button>
+        <button id="btnExecutarAlocacao">Executar alocação</button>
+      </div>
+      <div id="resultadoAlocacao"></div>
+    </div>
+
+    <div id="aba-eletivas" class="cartao oculto">
+      <div class="linha"><h2 class="cresce">Eletivas</h2>
+        <button id="btnNovaEletiva">Nova eletiva</button></div>
+      <div id="listaEletivasAdmin" class="grade" style="margin-top:12px"></div>
+    </div>
+
+    <div id="aba-estudantes" class="cartao oculto">
+      <div class="linha"><h2 class="cresce">Estudantes</h2>
+        <button id="btnImportar" class="secundario">Importar lista colada</button>
+        <button id="btnNovoEstudante">Novo estudante</button></div>
+      <p class="miudo" id="resumoEstudantes"></p>
+      <div class="rolagem"><table>
+        <thead><tr><th>RA</th><th>Nome</th><th>Turma</th><th>E-mail institucional</th><th>Situação</th><th>Ações</th></tr></thead>
+        <tbody id="corpoEstudantes"></tbody>
+      </table></div>
+    </div>
+
+    <div id="aba-relatorios" class="cartao oculto">
+      <h2>Relatórios imprimíveis (preto e branco)</h2>
+      <label for="relTipo">Tipo de documento</label>
+      <select id="relTipo">
+        <option value="planejamento">Planejamento da eletiva</option>
+        <option value="frequencia">Lista de frequência (alocados)</option>
+        <option value="assinatura">Lista de assinatura (alocados)</option>
+        <option value="espera">Lista de espera</option>
+      </select>
+      <label for="relEletiva">Eletiva</label>
+      <select id="relEletiva"></select>
+      <p><button id="btnRelatorio">Abrir para imprimir</button></p>
+      <p class="miudo">Abre em nova aba, já em preto e branco, para imprimir ou salvar em PDF
+        pelo navegador. Se nada abrir, libere as janelas pop-up deste site.
+        Rode a alocação antes para as listas de alocados e de espera terem conteúdo.</p>
+    </div>
+
+    <div id="aba-config" class="cartao oculto">
+      <h2>Configurações</h2>
+      <label for="cfgEscola">Nome da escola</label>
+      <input id="cfgEscola">
+      <label for="cfgMax">Prioridades por estudante</label>
+      <select id="cfgMax">
+        <option value="2">2 prioridades (1ª e 2ª)</option>
+        <option value="3">3 prioridades (1ª, 2ª e 3ª)</option>
+      </select>
+      <label class="linha" style="text-transform:none;font-size:14px;color:var(--texto)">
+        <input id="cfgAbertas" type="checkbox" style="width:auto"> Inscrições abertas
+      </label>
+      <p><button id="btnSalvarConfig">Salvar configurações</button></p>
+      <p class="miudo">Na demonstração, a coordenação entra sem conta para você conhecer o painel.
+        Na versão instalada, o acesso da coordenação é protegido e os dados ficam na planilha da escola.</p>
+    </div>
+
+    <footer class="colaboracao">
+      Eletiva WEB faz parte do <a href="https://escolaemmodulos.com.br" target="_blank" rel="noopener">Escola em Módulos</a> —
+      ferramentas feitas por professores, para professores e escolas públicas.
+      Se a ferramenta ajudar a sua escola, considere colaborar por lá.
+    </footer>
+  </section>
+</main>
+
+<div id="modalFundo" class="modalFundo oculto">
+  <div class="modal" id="modalCaixa"></div>
+</div>
+
+<script>
+/*TESTAVEL*/
+/* Lógica pura da Eletiva WEB (demonstração): sem tela, sem navegador.
+   As mesmas regras do passo 1 instalado: inscrição não consome vaga;
+   alocação em rodadas 1ª -> 2ª -> 3ª, ordem de inscrição, lista de
+   espera ordenada, remanejamento registrado, duplicada recusada. */
+
+function clonar_(v) { return JSON.parse(JSON.stringify(v)); }
+function texto_(v) { return String(v == null ? '' : v).trim(); }
+function emailValido_(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto_(email));
+}
+function horarioTexto_(el) {
+  var partes = [el.horarioDia, (el.horarioInicio && el.horarioFim)
+    ? el.horarioInicio + ' às ' + el.horarioFim : (el.horarioInicio || '')];
+  return partes.filter(Boolean).join(' · ');
+}
+function turmasDosEstudantes(dados) {
+  var vistas = {}, lista = [];
+  dados.estudantes.forEach(function (e) {
+    if (e.turma && !vistas[e.turma]) { vistas[e.turma] = true; lista.push(e.turma); }
+  });
+  return lista.sort();
+}
+function eletivaPermitida_(el, turma) {
+  return !el.turmasPermitidas || !el.turmasPermitidas.length ||
+    el.turmasPermitidas.indexOf(turma) >= 0;
+}
+function eletivasDaTurma(dados, turma) {
+  return dados.eletivas.filter(function (el) {
+    return el.ativo && eletivaPermitida_(el, turma);
+  });
+}
+function estudantePorRa(dados, ra) {
+  ra = texto_(ra);
+  return dados.estudantes.filter(function (e) { return texto_(e.ra) === ra; })[0] || null;
+}
+function inscricaoDoRa(dados, ra) {
+  ra = texto_(ra);
+  return dados.inscricoes.filter(function (i) { return texto_(i.ra) === ra; })[0] || null;
+}
+function mapaEletivas_(dados) {
+  var mapa = {};
+  dados.eletivas.forEach(function (el) { mapa[el.id] = el; });
+  return mapa;
+}
+
+/* E-mail simulado: monta a confirmação como ela chegaria e decide o
+   status sem enviar nada. Falha (forçada ou e-mail inválido) nunca
+   bloqueia a inscrição nem o comprovante. */
+function simularEmail(insc, dados, forcarFalha) {
+  var mapa = mapaEletivas_(dados);
+  var destino = texto_(insc.email).toLowerCase();
+  var linhas = (insc.prioridades || []).map(function (id, i) {
+    var el = mapa[id];
+    return (i + 1) + 'ª prioridade: ' + (el ? el.titulo : id) +
+      (el && el.professor
+        ? ' (' + el.professor + (horarioTexto_(el) ? ' · ' + horarioTexto_(el) : '') + ')'
+        : '');
+  });
+  var corpo = [
+    'Olá, ' + insc.nome + '!',
+    '',
+    'Sua inscrição nas eletivas foi registrada.',
+    '',
+    'Turma: ' + insc.turma,
+    'Protocolo: ' + insc.protocolo,
+    'Data/hora: ' + insc.dataHora,
+    '',
+    'Suas prioridades:'
+  ].concat(linhas).concat([
+    '',
+    'A inscrição registra suas prioridades; a vaga é definida depois, na',
+    'alocação feita pela coordenação, respeitando as vagas de cada eletiva.',
+    'Guarde o protocolo: com ele e seu RA você consulta o comprovante no sistema.',
+    '',
+    'Se algo estiver errado (nome, turma ou escolhas), procure a coordenação',
+    'da escola informando o protocolo acima.',
+    '',
+    dados.config.escolaNome
+  ]).join('\n');
+  var assunto = 'Inscrição registrada — Eletivas (' + insc.protocolo + ')';
+  if (!destino) {
+    return { status: 'sem e-mail', detalhe: 'Estudante sem e-mail cadastrado/informado.',
+      assunto: assunto, corpo: corpo, destino: '' };
+  }
+  if (!emailValido_(destino)) {
+    return { status: 'falhou', detalhe: 'Falha ao enviar para ' + destino + ': endereço inválido (simulação).',
+      assunto: assunto, corpo: corpo, destino: destino };
+  }
+  if (forcarFalha) {
+    return { status: 'falhou', detalhe: 'Falha simulada ao enviar para ' + destino + '.',
+      assunto: assunto, corpo: corpo, destino: destino };
+  }
+  return { status: 'enviado', detalhe: 'Enviado para ' + destino + ' (simulação).',
+    assunto: assunto, corpo: corpo, destino: destino };
+}
+
+/* Registra prioridades SEM consumir vaga. Devolve {dados, inscricao,
+   email} com cópia nova dos dados; lança erro com o protocolo quando
+   já existe inscrição para o RA. */
+function registrarInscricao(dados, ra, emailInformado, escolhas, opcoes) {
+  opcoes = opcoes || {};
+  if (!dados.config.inscricoesAbertas) {
+    throw new Error('As inscrições estão fechadas no momento. Procure a coordenação.');
+  }
+  var est = estudantePorRa(dados, ra);
+  if (!est || !est.ativo) {
+    throw new Error('RA não encontrado no cadastro. Confira o número ou procure a coordenação.');
+  }
+  var existente = inscricaoDoRa(dados, est.ra);
+  if (existente) {
+    throw new Error('Você já tem inscrição registrada (protocolo ' + existente.protocolo +
+      '). Para corrigir, procure a coordenação.');
+  }
+  escolhas = (escolhas || []).map(texto_).filter(Boolean);
+  var disponiveis = eletivasDaTurma(dados, est.turma).length;
+  var exigidas = Math.min(dados.config.maxEscolhas, disponiveis);
+  if (exigidas === 0) throw new Error('Nenhuma eletiva oferecida para a sua turma no momento.');
+  if (escolhas.length !== exigidas) {
+    throw new Error('Escolha exatamente ' + exigidas + ' eletiva(s), em ordem de prioridade.');
+  }
+  var unicas = {};
+  escolhas.forEach(function (id) {
+    if (unicas[id]) throw new Error('A mesma eletiva não pode ocupar duas prioridades.');
+    unicas[id] = true;
+  });
+  var mapa = mapaEletivas_(dados);
+  escolhas.forEach(function (id) {
+    var el = mapa[id];
+    if (!el || !el.ativo) throw new Error('Uma das eletivas escolhidas não está mais disponível.');
+    if (!eletivaPermitida_(el, est.turma)) {
+      throw new Error('A eletiva "' + el.titulo + '" não é oferecida para a turma ' + est.turma + '.');
+    }
+  });
+  var novos = clonar_(dados);
+  var insc = {
+    protocolo: opcoes.protocolo || gerarProtocolo(novos),
+    ra: est.ra, nome: est.nome, turma: est.turma,
+    email: texto_(emailInformado) || texto_(est.email),
+    prioridades: escolhas.slice(),
+    dataHora: opcoes.agora || '',
+    status: 'inscrito', alocadoEletivaId: '', alocadoPrioridade: '',
+    esperaPosicao: '', emailStatus: '', emailDetalhe: '',
+    remanejadoEm: '', remanejadoPor: '', observacao: '', exemplo: false
+  };
+  var envio = simularEmail(insc, novos, !!opcoes.simularFalhaEmail);
+  insc.emailStatus = envio.status;
+  insc.emailDetalhe = envio.detalhe;
+  novos.inscricoes.push(insc);
+  return { dados: novos, inscricao: insc, email: envio };
+}
+
+function gerarProtocolo(dados) {
+  var existentes = {};
+  dados.inscricoes.forEach(function (i) { existentes[i.protocolo] = true; });
+  var protocolo;
+  do {
+    protocolo = 'ELT-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+  } while (existentes[protocolo]);
+  return protocolo;
+}
+
+/* Calcula a alocação em rodadas sem gravar nada: não altera os dados
+   recebidos (serve para a prévia e para a execução). */
+function calcularAlocacao(dados) {
+  var eletivas = dados.eletivas.filter(function (el) { return el.ativo; });
+  var porId = {}, vagasLivres = {};
+  eletivas.forEach(function (el) {
+    porId[el.id] = el;
+    vagasLivres[el.id] = Math.max(0, Number(el.vagas) || 0);
+  });
+  var ativos = {};
+  dados.estudantes.forEach(function (e) { if (e.ativo) ativos[texto_(e.ra)] = true; });
+  var inscricoes = dados.inscricoes
+    .filter(function (i) { return ativos[texto_(i.ra)]; })
+    .slice()
+    .sort(function (a, b) {
+      if (a.dataHora !== b.dataHora) return a.dataHora < b.dataHora ? -1 : 1;
+      return a.protocolo < b.protocolo ? -1 : 1;
+    });
+  var resultado = {}, maxPrioridade = 0;
+  inscricoes.forEach(function (i) {
+    if ((i.prioridades || []).length > maxPrioridade) maxPrioridade = i.prioridades.length;
+  });
+  for (var rodada = 1; rodada <= maxPrioridade; rodada++) {
+    inscricoes.forEach(function (i) {
+      if (resultado[i.protocolo]) return;
+      var id = (i.prioridades || [])[rodada - 1];
+      if (id && porId[id] && vagasLivres[id] > 0) {
+        vagasLivres[id]--;
+        resultado[i.protocolo] = { status: 'alocado', eletivaId: id, prioridade: rodada, esperaPosicao: '' };
+      }
+    });
+  }
+  var posicao = 0;
+  inscricoes.forEach(function (i) {
+    if (!resultado[i.protocolo]) {
+      posicao++;
+      resultado[i.protocolo] = { status: 'lista de espera', eletivaId: '', prioridade: '', esperaPosicao: posicao };
+    }
+  });
+  var porEletiva = eletivas.map(function (el) {
+    var contagem = { eletivaId: el.id, titulo: el.titulo, vagas: Number(el.vagas) || 0, total: 0, porPrioridade: {} };
+    inscricoes.forEach(function (i) {
+      var r = resultado[i.protocolo];
+      if (r && r.eletivaId === el.id) {
+        contagem.total++;
+        contagem.porPrioridade[r.prioridade] = (contagem.porPrioridade[r.prioridade] || 0) + 1;
+      }
+    });
+    contagem.livres = contagem.vagas - contagem.total;
+    return contagem;
+  });
+  return {
+    resultado: resultado, porEletiva: porEletiva,
+    totalInscritos: inscricoes.length,
+    totalAlocados: inscricoes.filter(function (i) {
+      return resultado[i.protocolo].status === 'alocado';
+    }).length,
+    totalEspera: posicao
+  };
+}
+
+/* Grava a alocação numa cópia nova dos dados (recalcula do zero e
+   desfaz remanejamentos manuais, como no passo 1). */
+function aplicarAlocacao(dados, quem, agora) {
+  var calc = calcularAlocacao(dados);
+  var novos = clonar_(dados);
+  novos.inscricoes.forEach(function (i) {
+    var r = calc.resultado[i.protocolo];
+    if (!r) return;
+    i.status = r.status;
+    i.alocadoEletivaId = r.eletivaId;
+    i.alocadoPrioridade = r.prioridade;
+    i.esperaPosicao = r.esperaPosicao;
+    i.remanejadoEm = '';
+    i.remanejadoPor = '';
+    i.observacao = 'Alocação executada por ' + quem + ' em ' + agora;
+  });
+  return { dados: novos, resumo: calc };
+}
+
+/* Remanejamento manual para eletiva com vaga livre, registrado. */
+function remanejar(dados, ra, eletivaId, quem, agora) {
+  var mapa = mapaEletivas_(dados);
+  var destino = mapa[eletivaId];
+  if (!destino || !destino.ativo) throw new Error('Eletiva de destino não encontrada ou inativa.');
+  var insc = inscricaoDoRa(dados, ra);
+  if (!insc) throw new Error('Inscrição não encontrada para este RA.');
+  if (insc.alocadoEletivaId === eletivaId && insc.status === 'alocado') {
+    throw new Error('O estudante já está alocado nesta eletiva.');
+  }
+  var ocupadas = dados.inscricoes.filter(function (i) {
+    return i.status === 'alocado' && i.alocadoEletivaId === eletivaId &&
+      texto_(i.ra) !== texto_(ra);
+  }).length;
+  if (ocupadas >= (Number(destino.vagas) || 0)) {
+    throw new Error('A eletiva "' + destino.titulo + '" não tem vaga livre para remanejamento.');
+  }
+  var novos = clonar_(dados);
+  var alvo = inscricaoDoRa(novos, ra);
+  var pos = (alvo.prioridades || []).indexOf(eletivaId);
+  alvo.status = 'alocado';
+  alvo.alocadoEletivaId = eletivaId;
+  alvo.alocadoPrioridade = pos >= 0 ? pos + 1 : 0;
+  alvo.esperaPosicao = '';
+  alvo.remanejadoEm = agora;
+  alvo.remanejadoPor = quem;
+  alvo.observacao = 'Remanejado manualmente por ' + quem + ' em ' + agora;
+  return { dados: novos, titulo: destino.titulo };
+}
+
+function reenviarEmailSimulado(dados, protocolo, forcarFalha) {
+  var novos = clonar_(dados);
+  var insc = novos.inscricoes.filter(function (i) {
+    return texto_(i.protocolo).toUpperCase() === texto_(protocolo).toUpperCase();
+  })[0];
+  if (!insc) throw new Error('Inscrição não encontrada.');
+  var envio = simularEmail(insc, novos, !!forcarFalha);
+  insc.emailStatus = envio.status;
+  insc.emailDetalhe = envio.detalhe;
+  return { dados: novos, email: envio };
+}
+
+/* Lista colada: RA, nome, turma, e-mail (vírgula, ponto e vírgula ou
+   tabulação). Classifica cada linha para a prévia com checkboxes. */
+function analisarImportacao(dados, textoColado) {
+  var existentes = {}, vistos = {};
+  dados.estudantes.forEach(function (e) { existentes[texto_(e.ra)] = true; });
+  return String(textoColado || '').split('\n').map(function (linha) {
+    var p = linha.split(/[;,\t]/).map(function (x) { return x.trim(); });
+    if (!p[0] && !p[1]) return null;
+    if (/^ra$/i.test(p[0]) && /nome/i.test(p[1] || '')) return null;
+    var item = { ra: p[0] || '', nome: p[1] || '', turma: p[2] || '', email: p[3] || '', problema: '' };
+    if (!item.ra || !item.nome || !item.turma) item.problema = 'linha incompleta';
+    else if (existentes[item.ra]) item.problema = 'RA já cadastrado';
+    else if (vistos[item.ra]) item.problema = 'duplicado na lista colada';
+    vistos[item.ra] = true;
+    return item;
+  }).filter(Boolean);
+}
+
+/* Backup JSON: serializa e valida antes de aceitar de volta. Backup
+   inválido lança erro e nada é substituído. */
+function serializarBackup(dados) {
+  return JSON.stringify({
+    tipo: 'eletiva-web-demonstracao', versao: 1, dados: dados
+  }, null, 2);
+}
+function lerBackup(textoJson) {
+  var pacote;
+  try { pacote = JSON.parse(textoJson); } catch (e) {
+    throw new Error('Este arquivo não é um backup válido da demonstração (JSON ilegível).');
+  }
+  var d = pacote && pacote.dados;
+  if (!pacote || pacote.tipo !== 'eletiva-web-demonstracao' || !d ||
+      !d.config || !Array.isArray(d.eletivas) ||
+      !Array.isArray(d.estudantes) || !Array.isArray(d.inscricoes)) {
+    throw new Error('Este arquivo não é um backup da demonstração da Eletiva WEB.');
+  }
+  return clonar_(d);
+}
+
+/* Modelo fictício semeado: escola, eletivas, estudantes e inscrições
+   de exemplo (rotuladas). Vagas pequenas de propósito, para a disputa
+   e a lista de espera aparecerem com poucos estudantes. */
+function dadosExemplo() {
+  function eletiva(id, titulo, categoria, professor, dia, inicio, fim, vagas, turmas,
+                   descricao, objetivos, metodologia, habilidades, cronograma) {
+    return { id: id, titulo: titulo, categoria: categoria, professor: professor,
+      horarioDia: dia, horarioInicio: inicio, horarioFim: fim, vagas: vagas,
+      turmasPermitidas: turmas, descricao: descricao, objetivos: objetivos,
+      metodologia: metodologia, habilidades: habilidades, cronograma: cronograma,
+      ativo: true };
+  }
+  function encontro(data, atividade) { return { data: data, atividade: atividade }; }
+  var eletivas = [
+    eletiva('elt-robotica', 'Robótica Criativa', 'Tecnologia', 'Profa. Helena Prado (exemplo)',
+      'Terça-feira', '13:30', '15:10', 2, ['1ª série A', '1ª série B', '2ª série A'],
+      'Montagem e programação de robôs com kits educacionais: sensores, motores e desafios em equipe, do primeiro circuito ao robô que segue linha e desvia de obstáculos.',
+      'Desenvolver raciocínio lógico, trabalho em equipe e noções de eletrônica e programação por blocos, apresentando um protótipo funcionando ao fim do semestre.',
+      'Encontros práticos em duplas, desafios semanais com dificuldade crescente e mostra final aberta às outras turmas.',
+      'Pensamento computacional, colaboração, resolução de problemas e comunicação de resultados.',
+      [encontro('Semana 1', 'Conhecendo o kit e montando a base móvel'),
+       encontro('Semana 2', 'Sensores de luz e de distância'),
+       encontro('Semana 3', 'Desafio: seguir a linha sem sair da pista')]),
+    eletiva('elt-teatro', 'Teatro e Expressão', 'Artes', 'Prof. Rafael Nunes (exemplo)',
+      'Quarta-feira', '13:30', '15:10', 2, null,
+      'Jogos teatrais, improvisação e construção de cenas curtas a partir de textos e histórias da comunidade, culminando numa apresentação para a escola.',
+      'Ampliar a expressão corporal e vocal, a escuta em grupo e a confiança para falar em público.',
+      'Aquecimento, jogos de improvisação, leitura dramática e ensaios com devolutiva coletiva.',
+      'Expressão, criatividade, empatia e presença cênica.',
+      [encontro('Semana 1', 'Jogos de integração e corpo no espaço'),
+       encontro('Semana 2', 'Improvisação a partir de objetos'),
+       encontro('Semana 3', 'Escolha das cenas e primeiras leituras')]),
+    eletiva('elt-horta', 'Horta e Sustentabilidade', 'Ciências da Natureza', 'Profa. Camila Freitas (exemplo)',
+      'Quinta-feira', '13:30', '15:10', 2, ['1ª série A', '2ª série A'],
+      'Implantação e cuidado de uma horta escolar: preparo do solo, plantio, compostagem e registro do crescimento das plantas ao longo do semestre.',
+      'Compreender ciclos da natureza, alimentação saudável e responsabilidade coletiva pelo espaço comum.',
+      'Trabalho de campo na horta, diário de observação e rodas de conversa sobre consumo e desperdício.',
+      'Observação científica, paciência, registro sistemático e cuidado com o ambiente.',
+      [encontro('Semana 1', 'Mapeando o espaço e preparando os canteiros'),
+       encontro('Semana 2', 'Compostagem: o que vira adubo'),
+       encontro('Semana 3', 'Plantio das primeiras mudas')]),
+    eletiva('elt-musica', 'Música e Percussão', 'Artes', 'Prof. Diego Almeida (exemplo)',
+      'Terça-feira', '15:20', '17:00', 2, ['1ª série B', '2ª série A'],
+      'Ritmos brasileiros com instrumentos de percussão e materiais reciclados: escuta, pulso, polirritmia e criação coletiva de arranjos.',
+      'Desenvolver percepção rítmica, escuta musical e senso de conjunto, tocando repertório de diferentes regiões do país.',
+      'Prática em roda, exercícios de pulso e subdivisão, construção de instrumentos e ensaio de repertório.',
+      'Coordenação motora, escuta, disciplina de ensaio e valorização da cultura popular.',
+      [encontro('Semana 1', 'Pulso e corpo: o ritmo começa em nós'),
+       encontro('Semana 2', 'Construindo instrumentos com material reciclado'),
+       encontro('Semana 3', 'Primeiro arranjo coletivo')]),
+    eletiva('elt-jornal', 'Jornal Escolar e Mídias', 'Linguagens', 'Profa. Juliana Castro (exemplo)',
+      'Sexta-feira', '13:30', '15:10', 2, null,
+      'Produção de um jornal da escola em papel e nas redes: pauta, entrevista, reportagem, fotografia e edição, com checagem de informações.',
+      'Ler e produzir textos jornalísticos com responsabilidade, distinguindo fato, opinião e boato.',
+      'Reunião de pauta semanal, apuração em campo, escrita colaborativa e fechamento de edição.',
+      'Escrita, leitura crítica de mídia, entrevista e trabalho com prazos.',
+      [encontro('Semana 1', 'O que é notícia? Reunião de pauta inaugural'),
+       encontro('Semana 2', 'Entrevista: perguntar, ouvir, registrar'),
+       encontro('Semana 3', 'Checagem: como confirmar uma informação')]),
+    eletiva('elt-esporte', 'Esporte e Saúde', 'Educação Física', 'Prof. Marcos Vieira (exemplo)',
+      'Quinta-feira', '15:20', '17:00', 3, ['1ª série A', '1ª série B'],
+      'Práticas esportivas variadas e conversa sobre corpo e saúde: futsal, voleibol, atletismo e jogos cooperativos, com registro da própria evolução.',
+      'Melhorar condicionamento, conhecer regras e fundamentos de várias modalidades e refletir sobre hábitos saudáveis.',
+      'Treinos técnicos curtos, jogos com regras adaptadas e diário simples de atividade física.',
+      'Coordenação, espírito de equipe, fair play e autocuidado.',
+      [encontro('Semana 1', 'Avaliação inicial e jogos cooperativos'),
+       encontro('Semana 2', 'Fundamentos do voleibol'),
+       encontro('Semana 3', 'Atletismo: corrida e salto')])
+  ];
+  function estudante(ra, nome, turma, email) {
+    return { ra: ra, nome: nome, turma: turma, email: email, ativo: true };
+  }
+  var estudantes = [
+    estudante('2026001', 'Ana Beatriz Souza', '1ª série A', 'ana.souza@escola.exemplo'),
+    estudante('2026002', 'Bruno Carvalho Lima', '1ª série B', 'bruno.lima@escola.exemplo'),
+    estudante('2026003', 'Clara Mendes Rocha', '2ª série A', 'clara.rocha@escola.exemplo'),
+    estudante('2026004', 'Daniel Ferreira Gomes', '1ª série A', 'daniel.gomes@escola.exemplo'),
+    estudante('2026005', 'Eduarda Santos Pinto', '1ª série B', 'eduarda.pinto@escola.exemplo'),
+    estudante('2026006', 'Felipe Araújo Costa', '2ª série A', ''),
+    estudante('2026007', 'Gabriela Ribeiro Alves', '1ª série A', 'gabriela.alves@escola.exemplo'),
+    estudante('2026008', 'Henrique Barbosa Dias', '2ª série A', 'henrique.dias@escola.exemplo'),
+    estudante('2026009', 'Isabela Cardoso Melo', '1ª série B', 'isabela.melo@escola.exemplo'),
+    estudante('2026010', 'João Pedro Teixeira', '1ª série A', ''),
+    estudante('2026011', 'Larissa Oliveira Ramos', '1ª série B', 'larissa.ramos@escola.exemplo'),
+    estudante('2026012', 'Miguel Nascimento Farias', '2ª série A', 'miguel.farias@escola.exemplo')
+  ];
+  var dados = {
+    config: { escolaNome: 'Escola de Exemplo', maxEscolhas: 3, inscricoesAbertas: true },
+    eletivas: eletivas, estudantes: estudantes, inscricoes: []
+  };
+  /* Inscrições de exemplo, na ordem em que teriam chegado. Robótica tem
+     2 vagas e 3 pedidos em 1ª prioridade: quem perde cai para a 2ª.
+     A última inscrição de exemplo fica em lista de espera. */
+  var exemplos = [
+    ['2026001', '', ['elt-robotica', 'elt-teatro', 'elt-jornal'], '2027-02-10 08:01:00', false],
+    ['2026002', '', ['elt-robotica', 'elt-teatro', 'elt-musica'], '2027-02-10 08:03:00', false],
+    ['2026003', '', ['elt-robotica', 'elt-jornal', 'elt-teatro'], '2027-02-10 08:05:00', false],
+    ['2026004', 'daniel.gomes@', ['elt-teatro', 'elt-robotica', 'elt-esporte'], '2027-02-10 08:07:00', false],
+    ['2026005', '', ['elt-teatro', 'elt-musica', 'elt-robotica'], '2027-02-10 08:09:00', false],
+    ['2026006', '', ['elt-teatro', 'elt-jornal', 'elt-horta'], '2027-02-10 08:11:00', false],
+    ['2026007', '', ['elt-jornal', 'elt-teatro', 'elt-robotica'], '2027-02-10 08:13:00', false],
+    ['2026008', '', ['elt-horta', 'elt-jornal', 'elt-musica'], '2027-02-10 08:15:00', false],
+    ['2026009', '', ['elt-robotica', 'elt-teatro', 'elt-jornal'], '2027-02-10 08:17:00', false]
+  ];
+  exemplos.forEach(function (ex, i) {
+    var r = registrarInscricao(dados, ex[0], ex[1], ex[2], {
+      agora: ex[3], protocolo: 'ELT-DEMO000' + (i + 1), simularFalhaEmail: ex[4]
+    });
+    dados = r.dados;
+    dados.inscricoes[dados.inscricoes.length - 1].exemplo = true;
+  });
+  return dados;
+}
+/*FIM-TESTAVEL*/
+
+/* ======== tela (camada local: estado em memória, sem servidor) ======== */
+var estado = {
+  dados: dadosExemplo(),
+  papel: 'estudante',
+  estudante: null, emailEstudante: '', eletivasEstudante: [],
+  maxEscolhas: 3, escolhas: []
+};
+
+function $(id) { return document.getElementById(id); }
+function esc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function mostrarErro(id, mensagem) {
+  var el = $(id);
+  el.textContent = mensagem || '';
+  el.classList.toggle('oculto', !mensagem);
+}
+function avisoGeral(texto) {
+  var el = $('okGeral');
+  el.textContent = texto || '';
+  el.classList.toggle('oculto', !texto);
+}
+function agoraTexto() {
+  var d = new Date();
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
+    p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+}
+function aplicarIdentidade() {
+  $('nomeEscolaTopo').textContent = estado.dados.config.escolaNome || 'Escola de Exemplo';
+  $('avisoFechado').classList.toggle('oculto', !!estado.dados.config.inscricoesAbertas);
+}
+
+/* Papel: a tela troca primeiro; nada de navegação depende de guardar
+   estado em armazenamento do navegador (a demonstração nem usa). */
+function verComo(papel) {
+  estado.papel = papel;
+  $('btnPapelEstudante').classList.toggle('ativa', papel === 'estudante');
+  $('btnPapelCoordenacao').classList.toggle('ativa', papel === 'coordenacao');
+  $('telaAdmin').classList.toggle('oculto', papel !== 'coordenacao');
+  var comoEstudante = papel === 'estudante';
+  $('telaEntradaEstudante').classList.toggle('oculto',
+    !comoEstudante || !!estado.estudante);
+  $('telaEstudante').classList.toggle('oculto',
+    !comoEstudante || !estado.estudante);
+  $('quemEsta').textContent = papel === 'coordenacao'
+    ? 'Coordenação (demonstração)'
+    : (estado.estudante ? estado.estudante.nome + ' · ' + estado.estudante.turma : '');
+  if (papel === 'coordenacao') renderizarAdmin();
+  if (comoEstudante && !estado.estudante) renderizarRasExemplo();
+}
+
+function renderizarRasExemplo() {
+  var livres = estado.dados.estudantes.filter(function (e) {
+    return e.ativo && !inscricaoDoRa(estado.dados, e.ra);
+  }).slice(0, 3);
+  var jaInscrito = estado.dados.estudantes.filter(function (e) {
+    return !!inscricaoDoRa(estado.dados, e.ra);
+  })[0];
+  var botoes = livres.map(function (e) {
+    return '<button class="secundario pequeno" data-ra-exemplo="' + esc(e.ra) + '">RA ' +
+      esc(e.ra) + ' · ' + esc(e.nome.split(' ')[0]) + ' (' + esc(e.turma) +
+      (e.email ? '' : ', sem e-mail') + ')</button>';
+  });
+  if (jaInscrito) {
+    botoes.push('<button class="secundario pequeno" data-ra-exemplo="' + esc(jaInscrito.ra) +
+      '">RA ' + esc(jaInscrito.ra) + ' · ' + esc(jaInscrito.nome.split(' ')[0]) +
+      ' (já inscrito)</button>');
+  }
+  $('rasExemplo').innerHTML = botoes.join('') ||
+    '<span class="miudo">Todos os estudantes de exemplo já se inscreveram. ' +
+    'Recomece a demonstração para testar de novo.</span>';
+  $('rasExemplo').querySelectorAll('[data-ra-exemplo]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('estRa').value = b.getAttribute('data-ra-exemplo');
+      $('estEmail').value = '';
+      entrarEstudante();
+    });
+  });
+}
+
+function trocarAbaEntrada(qual) {
+  [['abaEstudante', 'formEstudante'], ['abaComprovante', 'formComprovante']]
+    .forEach(function (par) {
+      $(par[0]).classList.toggle('ativa', par[0] === qual);
+      $(par[1]).classList.toggle('oculto', par[0] !== qual);
+    });
+  mostrarErro('erroEntrada', '');
+}
+
+/* ---------- estudante ---------- */
+function entrarEstudante() {
+  var ra = $('estRa').value.trim();
+  if (!ra) { mostrarErro('erroEntrada', 'Informe seu RA.'); return; }
+  var est = estudantePorRa(estado.dados, ra);
+  if (!est || !est.ativo) {
+    mostrarErro('erroEntrada', 'RA não encontrado no cadastro de exemplo. ' +
+      'Confira o número ou use um dos RAs de exemplo abaixo.');
+    return;
+  }
+  estado.estudante = est;
+  estado.emailEstudante = $('estEmail').value.trim();
+  estado.eletivasEstudante = eletivasDaTurma(estado.dados, est.turma);
+  estado.maxEscolhas = Math.min(estado.dados.config.maxEscolhas,
+    estado.eletivasEstudante.length);
+  estado.escolhas = [];
+  mostrarErro('erroEntrada', '');
+  verComo('estudante');
+  renderizarEstudante();
+}
+
+function comprovanteDe(insc) {
+  var mapa = mapaEletivas_(estado.dados);
+  return {
+    protocolo: insc.protocolo, ra: insc.ra, nome: insc.nome, turma: insc.turma,
+    dataHora: insc.dataHora, status: insc.status,
+    alocadoTitulo: insc.alocadoEletivaId && mapa[insc.alocadoEletivaId]
+      ? mapa[insc.alocadoEletivaId].titulo : '',
+    alocadoPrioridade: Number(insc.alocadoPrioridade) || 0,
+    esperaPosicao: insc.esperaPosicao, emailStatus: insc.emailStatus,
+    escolhas: (insc.prioridades || []).map(function (id, i) {
+      var el = mapa[id] || {};
+      return { prioridade: i + 1, titulo: el.titulo || id,
+        professor: el.professor || '', horario: horarioTexto_(el) };
+    })
+  };
+}
+
+function renderizarEstudante() {
+  var est = estado.estudante;
+  $('olaEstudante').textContent = 'Olá, ' + est.nome.split(' ')[0] + '!';
+  mostrarErro('erroEstudante', '');
+  var insc = inscricaoDoRa(estado.dados, est.ra);
+  if (insc) {
+    $('instrucaoEstudante').textContent =
+      'Sua inscrição já está registrada (protocolo ' + insc.protocolo + '). Guarde o protocolo.';
+    $('barraPrioridades').classList.add('oculto');
+    $('gradeEletivas').innerHTML = '';
+    $('comprovanteEstudante').innerHTML =
+      htmlComprovante(comprovanteDe(insc), true) + htmlEmailSimulado(insc);
+    ligarBotaoImprimirComprovante(comprovanteDe(insc));
+    return;
+  }
+  $('comprovanteEstudante').innerHTML = '';
+  $('instrucaoEstudante').textContent = estado.dados.config.inscricoesAbertas
+    ? 'Escolha ' + estado.maxEscolhas + ' eletivas em ordem de prioridade (1ª é a que você mais quer). ' +
+      'Só aparecem as eletivas da sua turma (' + est.turma + ').'
+    : 'As inscrições estão fechadas no momento. Procure a coordenação ' +
+      '(na demonstração, reabra em Ver como coordenação → Configurações).';
+  $('barraPrioridades').classList.toggle('oculto', !estado.dados.config.inscricoesAbertas);
+  renderizarPrioridades();
+  renderizarGrade();
+}
+
+function renderizarPrioridades() {
+  var lista = $('listaPrioridades');
+  if (!estado.escolhas.length) {
+    lista.innerHTML = '<span class="miudo">Nenhuma eletiva escolhida ainda.</span>';
+  } else {
+    lista.innerHTML = estado.escolhas.map(function (id, i) {
+      var el = estado.eletivasEstudante.filter(function (e) { return e.id === id; })[0];
+      return '<span class="etiqueta">' + (i + 1) + 'ª prioridade: ' + esc(el ? el.titulo : id) +
+        ' <button class="pequeno secundario" data-remover="' + esc(id) + '">remover</button></span>';
+    }).join('');
+    lista.querySelectorAll('[data-remover]').forEach(function (b) {
+      b.addEventListener('click', function () { alternarEscolha(b.getAttribute('data-remover')); });
+    });
+  }
+  var btn = $('btnConfirmarInscricao');
+  btn.disabled = estado.escolhas.length !== estado.maxEscolhas;
+  btn.textContent = btn.disabled
+    ? 'Escolha mais ' + (estado.maxEscolhas - estado.escolhas.length) + ' eletiva(s)'
+    : 'Confirmar inscrição';
+}
+
+function renderizarGrade() {
+  var grade = $('gradeEletivas');
+  if (!estado.eletivasEstudante.length) {
+    grade.innerHTML = '<div class="cartao">Nenhuma eletiva oferecida para a sua turma no momento. Procure a coordenação.</div>';
+    return;
+  }
+  grade.innerHTML = estado.eletivasEstudante.map(function (el) {
+    var pos = estado.escolhas.indexOf(el.id);
+    return '<div class="eletiva' + (pos >= 0 ? ' escolhida' : '') + '">' +
+      '<span class="etiqueta">' + esc(el.categoria || 'Eletiva') + '</span>' +
+      '<strong>' + esc(el.titulo) + '</strong>' +
+      '<span class="miudo">' + esc(el.professor) +
+      (horarioTexto_(el) ? ' · ' + esc(horarioTexto_(el)) : '') +
+      ' · ' + el.vagas + ' vagas (exemplo)</span>' +
+      '<span class="miudo">' + esc((el.descricao || '').slice(0, 160)) + '</span>' +
+      '<span class="linha"><button class="secundario pequeno" data-detalhes="' + esc(el.id) + '">Ver detalhes</button>' +
+      (pos >= 0
+        ? '<button class="pequeno" data-escolher="' + esc(el.id) + '">' + (pos + 1) + 'ª prioridade — remover</button>'
+        : '<button class="pequeno" data-escolher="' + esc(el.id) + '">Escolher</button>') +
+      '</span></div>';
+  }).join('');
+  grade.querySelectorAll('[data-detalhes]').forEach(function (b) {
+    b.addEventListener('click', function () { abrirDetalhes(b.getAttribute('data-detalhes')); });
+  });
+  grade.querySelectorAll('[data-escolher]').forEach(function (b) {
+    b.addEventListener('click', function () { alternarEscolha(b.getAttribute('data-escolher')); });
+  });
+}
+
+function alternarEscolha(id) {
+  var pos = estado.escolhas.indexOf(id);
+  if (pos >= 0) estado.escolhas.splice(pos, 1);
+  else if (estado.escolhas.length >= estado.maxEscolhas) {
+    mostrarErro('erroEstudante', 'Você já escolheu ' + estado.maxEscolhas +
+      ' eletivas. Remova uma antes de escolher outra.');
+    return;
+  } else estado.escolhas.push(id);
+  mostrarErro('erroEstudante', '');
+  renderizarPrioridades();
+  renderizarGrade();
+}
+
+function abrirDetalhes(id) {
+  var el = estado.eletivasEstudante.filter(function (e) { return e.id === id; })[0];
+  if (!el) return;
+  var cronograma = (el.cronograma || []).length
+    ? '<h3>Cronograma</h3><ul>' + el.cronograma.map(function (c) {
+        return '<li><strong>' + esc(c.data) + ':</strong> ' + esc(c.atividade) + '</li>';
+      }).join('') + '</ul>'
+    : '';
+  abrirModal(
+    '<h2>' + esc(el.titulo) + '</h2>' +
+    '<p class="miudo">' + esc(el.professor) +
+    (horarioTexto_(el) ? ' · ' + esc(horarioTexto_(el)) : '') +
+    ' · ' + el.vagas + ' vagas (exemplo)</p>' +
+    (el.descricao ? '<h3>Descrição</h3><p>' + esc(el.descricao) + '</p>' : '') +
+    (el.objetivos ? '<h3>Objetivos</h3><p>' + esc(el.objetivos) + '</p>' : '') +
+    (el.metodologia ? '<h3>Metodologia</h3><p>' + esc(el.metodologia) + '</p>' : '') +
+    (el.habilidades ? '<h3>Habilidades</h3><p>' + esc(el.habilidades) + '</p>' : '') +
+    cronograma +
+    '<p class="linha"><button id="modalEscolher">Escolher esta eletiva</button>' +
+    '<button class="secundario" id="modalFechar">Voltar</button></p>');
+  $('modalFechar').addEventListener('click', fecharModal);
+  $('modalEscolher').addEventListener('click', function () {
+    fecharModal();
+    if (estado.escolhas.indexOf(id) === -1) alternarEscolha(id);
+  });
+}
+
+function confirmarInscricao() {
+  try {
+    var r = registrarInscricao(estado.dados, estado.estudante.ra,
+      estado.emailEstudante, estado.escolhas, {
+        agora: agoraTexto(),
+        simularFalhaEmail: $('simularFalhaEstudante').checked
+      });
+    estado.dados = r.dados;
+    $('instrucaoEstudante').textContent = 'Inscrição registrada! Guarde o protocolo.';
+    $('barraPrioridades').classList.add('oculto');
+    $('gradeEletivas').innerHTML = '';
+    $('comprovanteEstudante').innerHTML =
+      htmlComprovante(comprovanteDe(r.inscricao), true) + htmlEmailSimulado(r.inscricao);
+    ligarBotaoImprimirComprovante(comprovanteDe(r.inscricao));
+  } catch (e) {
+    mostrarErro('erroEstudante', e.message);
+  }
+}
+
+function situacaoTexto(c) {
+  if (c.status === 'alocado') {
+    return 'Alocado(a) em ' + c.alocadoTitulo +
+      (c.alocadoPrioridade > 0 ? ' (' + c.alocadoPrioridade + 'ª prioridade)'
+        : ' (remanejamento da coordenação)');
+  }
+  if (c.status === 'lista de espera') {
+    return 'Lista de espera' + (c.esperaPosicao ? ' — posição ' + c.esperaPosicao : '');
+  }
+  return 'Inscrito(a) — aguardando a alocação da coordenação';
+}
+
+function htmlComprovante(c, comBotao) {
+  var email = c.emailStatus === 'enviado'
+    ? 'A confirmação foi enviada para seu e-mail institucional (na demonstração, veja a simulação abaixo).'
+    : (c.emailStatus === 'falhou'
+      ? 'Não conseguimos enviar a confirmação por e-mail, mas sua inscrição vale normalmente. Guarde o protocolo.'
+      : 'Você não tem e-mail cadastrado: guarde o protocolo para consultar o comprovante aqui.');
+  return '<div class="cartao">' +
+    '<h2>Comprovante de inscrição</h2>' +
+    '<p><strong>Protocolo:</strong> ' + esc(c.protocolo) + '<br>' +
+    '<strong>Estudante:</strong> ' + esc(c.nome) + ' (RA ' + esc(c.ra) + ')<br>' +
+    '<strong>Turma:</strong> ' + esc(c.turma) + '<br>' +
+    '<strong>Data/hora:</strong> ' + esc(c.dataHora) + '<br>' +
+    '<strong>Situação:</strong> ' + esc(situacaoTexto(c)) + '</p>' +
+    '<div class="rolagem"><table><thead><tr><th>Prioridade</th><th>Eletiva</th><th>Professor</th><th>Horário</th></tr></thead><tbody>' +
+    c.escolhas.map(function (e) {
+      return '<tr><td>' + e.prioridade + 'ª</td><td>' + esc(e.titulo) + '</td><td>' +
+        esc(e.professor) + '</td><td>' + esc(e.horario) + '</td></tr>';
+    }).join('') +
+    '</tbody></table></div><p class="miudo">' + esc(email) + '</p>' +
+    (comBotao ? '<p><button id="btnImprimirComprovante" class="secundario">Imprimir / salvar em PDF</button></p>' : '') +
+    '</div>';
+}
+
+/* A confirmação como chegaria no e-mail, dita como simulação. */
+function htmlEmailSimulado(insc) {
+  var envio = simularEmail(insc, estado.dados, false);
+  var cabecalho = insc.emailStatus === 'enviado'
+    ? 'E-mail de confirmação enviado para ' + esc(insc.email) + ' (simulação).'
+    : (insc.emailStatus === 'falhou'
+      ? 'O envio do e-mail falhou (simulação) — a inscrição e o comprovante valem normalmente. ' +
+        'Era isto que seria enviado para ' + esc(insc.email) + ':'
+      : 'Sem e-mail cadastrado, nada é enviado. Se houvesse e-mail, a confirmação seria esta:');
+  return '<div class="cartao"><div class="emailSimulado">' +
+    '<span class="etiqueta">Simulação — na versão instalada, isto é enviado ao e-mail do estudante</span>' +
+    '<p class="miudo">' + cabecalho + '</p>' +
+    '<p><strong>Assunto:</strong> ' + esc(envio.assunto) + '</p>' +
+    '<pre>' + esc(envio.corpo) + '</pre>' +
+    '</div></div>';
+}
+
+function ligarBotaoImprimirComprovante(c) {
+  var btn = $('btnImprimirComprovante');
+  if (btn) btn.addEventListener('click', function () { imprimirComprovante(c); });
+}
+
+function consultarComprovante() {
+  var ra = $('compRa').value.trim();
+  var protocolo = $('compProtocolo').value.trim();
+  var insc = inscricaoDoRa(estado.dados, ra);
+  if (!insc || insc.protocolo.toUpperCase() !== protocolo.toUpperCase()) {
+    $('resultadoComprovante').innerHTML = '';
+    mostrarErro('erroEntrada', 'Comprovante não encontrado. Confira o RA e o protocolo.');
+    return;
+  }
+  mostrarErro('erroEntrada', '');
+  $('resultadoComprovante').innerHTML = htmlComprovante(comprovanteDe(insc), true);
+  ligarBotaoImprimirComprovante(comprovanteDe(insc));
+}
+
+/* ---------- impressão (preto e branco, nova aba) ---------- */
+function abrirImpressao(titulo, corpoHtml) {
+  var janela = window.open('', '_blank');
+  if (!janela) {
+    alert('O navegador bloqueou a nova aba de impressão. Libere as janelas pop-up deste site e tente de novo.');
+    return;
+  }
+  janela.document.write(
+    '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>' + esc(titulo) + '</title>' +
+    '<style>body{font-family:Arial,sans-serif;color:#000;background:#fff;margin:24px}' +
+    'table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #000;padding:6px;font-size:12px;text-align:left}' +
+    'th{background:#eee}.cab{border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px}' +
+    '.barra{margin-bottom:16px}.barra button{margin-right:8px;padding:8px 14px}' +
+    '@media print{.barra{display:none}}</style>' +
+    '<style id="orientacao">@page{size:A4 portrait}</style></head><body>' +
+    '<div class="barra"><button onclick="window.print()">Imprimir / salvar em PDF</button>' +
+    '<button onclick="document.getElementById(\'orientacao\').textContent=\'@page{size:A4 portrait}\'">Retrato</button>' +
+    '<button onclick="document.getElementById(\'orientacao\').textContent=\'@page{size:A4 landscape}\'">Paisagem</button></div>' +
+    corpoHtml + '</body></html>');
+  janela.document.close();
+}
+
+function cabecalhoImpressao(subtitulo) {
+  return '<div class="cab">' +
+    '<strong style="font-size:16px">' + esc(estado.dados.config.escolaNome) + '</strong><br>' +
+    '<span style="font-size:12px">' + esc(subtitulo) + ' · Emitido em ' +
+    new Date().toLocaleDateString('pt-BR') + '</span></div>';
+}
+
+function imprimirComprovante(c) {
+  abrirImpressao('Comprovante ' + c.protocolo,
+    cabecalhoImpressao('Comprovante de inscrição em eletivas') +
+    '<p style="font-size:13px"><strong>Protocolo:</strong> ' + esc(c.protocolo) + '<br>' +
+    '<strong>Estudante:</strong> ' + esc(c.nome) + ' (RA ' + esc(c.ra) + ')<br>' +
+    '<strong>Turma:</strong> ' + esc(c.turma) + '<br>' +
+    '<strong>Data/hora:</strong> ' + esc(c.dataHora) + '<br>' +
+    '<strong>Situação:</strong> ' + esc(situacaoTexto(c)) + '</p>' +
+    '<table><thead><tr><th>Prioridade</th><th>Eletiva</th><th>Professor</th><th>Horário</th></tr></thead><tbody>' +
+    c.escolhas.map(function (e) {
+      return '<tr><td>' + e.prioridade + 'ª</td><td>' + esc(e.titulo) + '</td><td>' +
+        esc(e.professor) + '</td><td>' + esc(e.horario) + '</td></tr>';
+    }).join('') + '</tbody></table>');
+}
+
+/* ---------- modal ---------- */
+function abrirModal(html) {
+  $('modalCaixa').innerHTML = html;
+  $('modalFundo').classList.remove('oculto');
+}
+function fecharModal() {
+  $('modalFundo').classList.add('oculto');
+  $('modalCaixa').innerHTML = '';
+}
+
+/* ---------- coordenação ---------- */
+function avisoAdmin(texto) {
+  var el = $('okAdmin');
+  el.textContent = texto || '';
+  el.classList.toggle('oculto', !texto);
+}
+function depoisDeMexer(mensagem) {
+  mostrarErro('erroAdmin', '');
+  if (mensagem) avisoAdmin(mensagem);
+  aplicarIdentidade();
+  renderizarAdmin();
+}
+
+function renderizarAdmin() {
+  var d = estado.dados;
+  var mapa = mapaEletivas_(d);
+  var alocados = d.inscricoes.filter(function (i) { return i.status === 'alocado'; }).length;
+  var espera = d.inscricoes.filter(function (i) { return i.status === 'lista de espera'; }).length;
+  $('resumoInscricoes').textContent = d.inscricoes.length + ' inscrição(ões) · ' +
+    alocados + ' alocado(s) · ' + espera + ' em lista de espera · ' +
+    (d.inscricoes.length - alocados - espera) + ' aguardando alocação.';
+  $('corpoInscricoes').innerHTML = d.inscricoes.map(function (i) {
+    var situacao = i.status === 'alocado'
+      ? '<span class="etiqueta">Alocado: ' + esc(mapa[i.alocadoEletivaId] ? mapa[i.alocadoEletivaId].titulo : '') + '</span>'
+      : (i.status === 'lista de espera'
+        ? '<span class="etiqueta espera">Espera ' + (i.esperaPosicao || '') + '</span>'
+        : '<span class="etiqueta espera">Inscrito</span>');
+    var email = i.emailStatus === 'enviado' ? '<span class="etiqueta">enviado</span>'
+      : (i.emailStatus === 'falhou' ? '<span class="etiqueta falhou">falhou</span>'
+        : '<span class="etiqueta espera">sem e-mail</span>');
+    return '<tr><td>' + esc(i.protocolo) +
+      (i.exemplo ? ' <span class="etiqueta espera">exemplo</span>' : '') +
+      '<br><span class="miudo">' + esc(i.dataHora) + '</span></td>' +
+      '<td><strong>' + esc(i.nome) + '</strong><br><span class="miudo">RA ' + esc(i.ra) +
+      ' · ' + esc(i.turma) + '</span></td>' +
+      '<td>' + (i.prioridades || []).map(function (id, idx) {
+        return (idx + 1) + 'ª ' + esc(mapa[id] ? mapa[id].titulo : id);
+      }).join('<br>') + '</td>' +
+      '<td>' + situacao + (i.remanejadoPor
+        ? '<br><span class="miudo">remanejado por ' + esc(i.remanejadoPor) +
+          ' em ' + esc(i.remanejadoEm) + '</span>' : '') + '</td>' +
+      '<td>' + email + '<br><span class="miudo">' + esc(i.email || '') + '</span></td>' +
+      '<td><button class="pequeno secundario" data-reenviar="' + esc(i.protocolo) + '">Reenviar e-mail (simulado)</button> ' +
+      '<button class="pequeno secundario" data-remanejar="' + esc(i.ra) + '">Remanejar</button></td></tr>';
+  }).join('') || '<tr><td colspan="6">Nenhuma inscrição ainda.</td></tr>';
+  $('corpoInscricoes').querySelectorAll('[data-reenviar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      try {
+        var r = reenviarEmailSimulado(estado.dados, b.getAttribute('data-reenviar'),
+          $('simularFalhaReenvio').checked);
+        estado.dados = r.dados;
+        $('simularFalhaReenvio').checked = false;
+        depoisDeMexer('Reenvio simulado: status "' + r.email.status + '". ' + r.email.detalhe);
+      } catch (e) { mostrarErro('erroAdmin', e.message); }
+    });
+  });
+  $('corpoInscricoes').querySelectorAll('[data-remanejar]').forEach(function (b) {
+    b.addEventListener('click', function () { abrirRemanejar(b.getAttribute('data-remanejar')); });
+  });
+
+  $('listaEletivasAdmin').innerHTML = d.eletivas.map(function (el) {
+    var inscritos = d.inscricoes.filter(function (i) {
+      return (i.prioridades || []).indexOf(el.id) >= 0;
+    }).length;
+    var aloc = d.inscricoes.filter(function (i) {
+      return i.status === 'alocado' && i.alocadoEletivaId === el.id;
+    }).length;
+    return '<div class="eletiva"><span class="etiqueta">' + esc(el.categoria || 'Eletiva') +
+      (el.ativo ? '' : ' · INATIVA') + '</span><strong>' + esc(el.titulo) + '</strong>' +
+      '<span class="miudo">' + esc(el.professor) +
+      (horarioTexto_(el) ? ' · ' + esc(horarioTexto_(el)) : '') + '</span>' +
+      '<span class="miudo">Vagas: ' + el.vagas + ' · alocados: ' + aloc +
+      ' · pediram (qualquer prioridade): ' + inscritos + '</span>' +
+      '<span class="miudo">Turmas: ' +
+      (el.turmasPermitidas && el.turmasPermitidas.length
+        ? esc(el.turmasPermitidas.join(', ')) : 'TODAS') + '</span>' +
+      '<span class="linha"><button class="pequeno secundario" data-editar-eletiva="' + esc(el.id) + '">Editar</button>' +
+      (el.ativo
+        ? '<button class="pequeno perigo" data-inativar-eletiva="' + esc(el.id) + '">Inativar</button>'
+        : '<button class="pequeno secundario" data-reativar-eletiva="' + esc(el.id) + '">Reativar</button>') +
+      '</span></div>';
+  }).join('') || '<p class="miudo">Nenhuma eletiva cadastrada.</p>';
+  ligarBotoesEletiva();
+
+  var ativos = d.estudantes.filter(function (e) { return e.ativo; }).length;
+  $('resumoEstudantes').textContent = d.estudantes.length + ' estudante(s) cadastrado(s), ' +
+    ativos + ' ativo(s). Turmas: ' + (turmasDosEstudantes(d).join(', ') || 'nenhuma ainda') + '.';
+  $('corpoEstudantes').innerHTML = d.estudantes.map(function (e) {
+    return '<tr><td>' + esc(e.ra) + '</td><td><strong>' + esc(e.nome) + '</strong></td><td>' +
+      esc(e.turma) + '</td><td>' + esc(e.email || '—') + '</td><td>' +
+      (e.ativo ? 'Ativo' : 'Inativo') + '</td>' +
+      '<td><button class="pequeno secundario" data-editar-estudante="' + esc(e.ra) + '">Editar</button> ' +
+      (e.ativo
+        ? '<button class="pequeno perigo" data-inativar-estudante="' + esc(e.ra) + '">Inativar</button>'
+        : '<button class="pequeno secundario" data-reativar-estudante="' + esc(e.ra) + '">Reativar</button>') +
+      '</td></tr>';
+  }).join('') || '<tr><td colspan="6">Nenhum estudante cadastrado.</td></tr>';
+  $('corpoEstudantes').querySelectorAll('[data-editar-estudante]').forEach(function (b) {
+    b.addEventListener('click', function () { abrirEstudante(b.getAttribute('data-editar-estudante')); });
+  });
+  $('corpoEstudantes').querySelectorAll('[data-inativar-estudante]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (confirm('Inativar este estudante? O cadastro e a inscrição ficam preservados no histórico.')) {
+        estudantePorRa(estado.dados, b.getAttribute('data-inativar-estudante')).ativo = false;
+        depoisDeMexer('Estudante inativado.');
+      }
+    });
+  });
+  $('corpoEstudantes').querySelectorAll('[data-reativar-estudante]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      estudantePorRa(estado.dados, b.getAttribute('data-reativar-estudante')).ativo = true;
+      depoisDeMexer('Estudante reativado.');
+    });
+  });
+
+  $('relEletiva').innerHTML = d.eletivas.filter(function (e) { return e.ativo; })
+    .map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.titulo) + '</option>'; }).join('');
+  $('cfgEscola').value = d.config.escolaNome || '';
+  $('cfgMax').value = String(d.config.maxEscolhas);
+  $('cfgAbertas').checked = !!d.config.inscricoesAbertas;
+}
+
+function ligarBotoesEletiva() {
+  document.querySelectorAll('[data-editar-eletiva]').forEach(function (b) {
+    b.addEventListener('click', function () { abrirEletiva(b.getAttribute('data-editar-eletiva')); });
+  });
+  document.querySelectorAll('[data-inativar-eletiva]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (confirm('Inativar esta eletiva? Ela sai do catálogo e da alocação, mas as inscrições ficam preservadas.')) {
+        mapaEletivas_(estado.dados)[b.getAttribute('data-inativar-eletiva')].ativo = false;
+        depoisDeMexer('Eletiva inativada.');
+      }
+    });
+  });
+  document.querySelectorAll('[data-reativar-eletiva]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mapaEletivas_(estado.dados)[b.getAttribute('data-reativar-eletiva')].ativo = true;
+      depoisDeMexer('Eletiva reativada.');
+    });
+  });
+}
+
+function abrirRemanejar(ra) {
+  var d = estado.dados;
+  var insc = inscricaoDoRa(d, ra);
+  if (!insc) return;
+  var opcoes = d.eletivas.filter(function (e) { return e.ativo; }).map(function (el) {
+    var ocupadas = d.inscricoes.filter(function (i) {
+      return i.status === 'alocado' && i.alocadoEletivaId === el.id && i.ra !== ra;
+    }).length;
+    var livres = el.vagas - ocupadas;
+    return '<option value="' + esc(el.id) + '"' + (livres <= 0 ? ' disabled' : '') + '>' +
+      esc(el.titulo) + ' — ' + livres + ' vaga(s) livre(s) de ' + el.vagas + '</option>';
+  }).join('');
+  abrirModal('<h2>Remanejar estudante</h2>' +
+    '<p><strong>' + esc(insc.nome) + '</strong> (' + esc(insc.turma) + ')<br>' +
+    '<span class="miudo">Situação atual: ' + esc(situacaoTexto(comprovanteDe(insc))) + '</span></p>' +
+    '<label for="remDestino">Mover para a eletiva</label><select id="remDestino">' + opcoes + '</select>' +
+    '<p class="miudo">O remanejamento fica registrado com quem fez e a data/hora. ' +
+    'Se a alocação for executada de novo, ela recalcula tudo e desfaz remanejamentos.</p>' +
+    '<p class="linha"><button id="remConfirmar">Remanejar</button>' +
+    '<button class="secundario" id="remCancelar">Cancelar</button></p>');
+  $('remCancelar').addEventListener('click', fecharModal);
+  $('remConfirmar').addEventListener('click', function () {
+    try {
+      var r = remanejar(estado.dados, ra, $('remDestino').value,
+        'Coordenação (demonstração)', agoraTexto());
+      estado.dados = r.dados;
+      fecharModal();
+      depoisDeMexer('Estudante remanejado para ' + r.titulo + '.');
+    } catch (e) { alert(e.message); }
+  });
+}
+
+/* ---------- alocação ---------- */
+function htmlResultadoAlocacao(r, titulo) {
+  var mapa = mapaEletivas_(estado.dados);
+  var espera = estado.dados.inscricoes.filter(function (i) {
+    var res = r.resultado[i.protocolo];
+    return res && res.status === 'lista de espera';
+  }).sort(function (a, b) {
+    return r.resultado[a.protocolo].esperaPosicao - r.resultado[b.protocolo].esperaPosicao;
+  });
+  return '<h3>' + esc(titulo) + '</h3><p>' + r.totalInscritos + ' inscrito(s) · ' +
+    r.totalAlocados + ' alocado(s) · ' + r.totalEspera + ' em lista de espera.</p>' +
+    '<div class="rolagem"><table><thead><tr><th>Eletiva</th><th>Vagas</th><th>Alocados</th>' +
+    '<th>Por prioridade</th><th>Livres</th></tr></thead><tbody>' +
+    r.porEletiva.map(function (e) {
+      var porP = Object.keys(e.porPrioridade).sort().map(function (p) {
+        return p + 'ª: ' + e.porPrioridade[p];
+      }).join(' · ') || '—';
+      return '<tr><td>' + esc(e.titulo) + '</td><td>' + e.vagas + '</td><td>' + e.total +
+        '</td><td>' + esc(porP) + '</td><td>' + e.livres + '</td></tr>';
+    }).join('') + '</tbody></table></div>' +
+    (espera.length
+      ? '<h3>Lista de espera (nesta ordem)</h3><ol>' + espera.map(function (i) {
+          return '<li>' + esc(i.nome) + ' (' + esc(i.turma) + ') — prioridades: ' +
+            (i.prioridades || []).map(function (id) {
+              return esc(mapa[id] ? mapa[id].titulo : id);
+            }).join(' › ') + '</li>';
+        }).join('') + '</ol>'
+      : '<p class="miudo">Ninguém em lista de espera.</p>');
+}
+
+function previaAlocacao() {
+  var r = calcularAlocacao(estado.dados);
+  $('resultadoAlocacao').innerHTML =
+    htmlResultadoAlocacao(r, 'Prévia (nada foi gravado)');
+  avisoAdmin('Prévia calculada — as inscrições continuam como estavam.');
+}
+
+function executarAlocacao() {
+  if (!confirm('Executar a alocação agora? Ela recalcula do zero e desfaz remanejamentos manuais.')) return;
+  var r = aplicarAlocacao(estado.dados, 'Coordenação (demonstração)', agoraTexto());
+  estado.dados = r.dados;
+  depoisDeMexer('Alocação gravada (na memória da demonstração). Confira a aba Inscrições.');
+  $('resultadoAlocacao').innerHTML =
+    htmlResultadoAlocacao(r.resumo, 'Alocação executada');
+}
+
+/* ---------- formulários da coordenação ---------- */
+function campo(id, rotulo, valor, tipo) {
+  return '<label for="' + id + '">' + esc(rotulo) + '</label>' +
+    '<input id="' + id + '" type="' + (tipo || 'text') + '" value="' + esc(valor || '') + '">';
+}
+function area(id, rotulo, valor) {
+  return '<label for="' + id + '">' + esc(rotulo) + '</label>' +
+    '<textarea id="' + id + '">' + esc(valor || '') + '</textarea>';
+}
+
+function abrirEletiva(id) {
+  var d = estado.dados;
+  var el = id ? mapaEletivas_(d)[id] : null;
+  var turmasChecks = turmasDosEstudantes(d).map(function (t) {
+    var marcada = el && el.turmasPermitidas && el.turmasPermitidas.indexOf(t) >= 0;
+    return '<label><input type="checkbox" class="turmaCheck" value="' + esc(t) + '"' +
+      (marcada ? ' checked' : '') + '> ' + esc(t) + '</label>';
+  }).join('');
+  var cronogramaTexto = el ? (el.cronograma || []).map(function (c) {
+    return c.data + ' | ' + c.atividade;
+  }).join('\n') : '';
+  abrirModal('<h2>' + (el ? 'Editar eletiva' : 'Nova eletiva') + '</h2>' +
+    campo('fTitulo', 'Título', el && el.titulo) +
+    campo('fCategoria', 'Categoria', el && el.categoria) +
+    campo('fProfessor', 'Professor(a)', el && el.professor) +
+    '<div class="linha"><div class="cresce">' + campo('fDia', 'Dia da semana', el && el.horarioDia) + '</div>' +
+    '<div class="cresce">' + campo('fInicio', 'Início', el && el.horarioInicio, 'time') + '</div>' +
+    '<div class="cresce">' + campo('fFim', 'Fim', el && el.horarioFim, 'time') + '</div>' +
+    '<div class="cresce">' + campo('fVagas', 'Vagas', el ? el.vagas : 30, 'number') + '</div></div>' +
+    '<label>Turmas que podem se inscrever</label>' +
+    '<p class="miudo">Nenhuma marcada = todas as turmas. As turmas vêm do cadastro de estudantes.</p>' +
+    '<div class="checks">' + (turmasChecks ||
+      '<span class="miudo">Cadastre estudantes primeiro para as turmas aparecerem aqui.</span>') + '</div>' +
+    area('fDescricao', 'Descrição', el && el.descricao) +
+    area('fObjetivos', 'Objetivos', el && el.objetivos) +
+    area('fMetodologia', 'Metodologia', el && el.metodologia) +
+    area('fHabilidades', 'Habilidades', el && el.habilidades) +
+    '<label for="fCronograma">Cronograma (uma linha por encontro: data | atividade)</label>' +
+    '<textarea id="fCronograma" placeholder="Semana 1 | Aula inaugural">' + esc(cronogramaTexto) + '</textarea>' +
+    '<p class="linha"><button id="fSalvar">Salvar eletiva</button>' +
+    '<button class="secundario" id="fCancelar">Cancelar</button></p>');
+  $('fCancelar').addEventListener('click', fecharModal);
+  $('fSalvar').addEventListener('click', function () {
+    var titulo = $('fTitulo').value.trim();
+    if (!titulo) { alert('Dê um título à eletiva.'); return; }
+    var turmas = Array.prototype.map.call(
+      document.querySelectorAll('.turmaCheck:checked'), function (c) { return c.value; });
+    var cronograma = $('fCronograma').value.split('\n').map(function (linha) {
+      var partes = linha.split('|');
+      return partes.length >= 2
+        ? { data: partes[0].trim(), atividade: partes.slice(1).join('|').trim() } : null;
+    }).filter(Boolean);
+    var dados = {
+      id: el ? el.id : 'elt-' + Math.random().toString(36).slice(2, 9),
+      titulo: titulo, categoria: $('fCategoria').value.trim(),
+      professor: $('fProfessor').value.trim(), horarioDia: $('fDia').value.trim(),
+      horarioInicio: $('fInicio').value, horarioFim: $('fFim').value,
+      vagas: Math.max(0, Number($('fVagas').value) || 0),
+      turmasPermitidas: turmas.length ? turmas : null,
+      descricao: $('fDescricao').value.trim(), objetivos: $('fObjetivos').value.trim(),
+      metodologia: $('fMetodologia').value.trim(), habilidades: $('fHabilidades').value.trim(),
+      cronograma: cronograma, ativo: el ? el.ativo : true
+    };
+    if (el) {
+      estado.dados.eletivas = estado.dados.eletivas.map(function (e) {
+        return e.id === el.id ? dados : e;
+      });
+    } else estado.dados.eletivas.push(dados);
+    fecharModal();
+    depoisDeMexer('Eletiva salva.');
+  });
+}
+
+function abrirEstudante(ra) {
+  var e = ra ? estudantePorRa(estado.dados, ra) : null;
+  abrirModal('<h2>' + (e ? 'Editar estudante' : 'Novo estudante') + '</h2>' +
+    campo('eRa', 'RA', e && e.ra) +
+    campo('eNome', 'Nome completo', e && e.nome) +
+    campo('eTurma', 'Turma', e && e.turma) +
+    campo('eEmail', 'E-mail institucional', e && e.email, 'email') +
+    '<p class="linha"><button id="eSalvar">Salvar</button>' +
+    '<button class="secundario" id="eCancelar">Cancelar</button></p>');
+  if (e) $('eRa').disabled = true;
+  $('eCancelar').addEventListener('click', fecharModal);
+  $('eSalvar').addEventListener('click', function () {
+    var dados = {
+      ra: $('eRa').value.trim(), nome: $('eNome').value.trim(),
+      turma: $('eTurma').value.trim(), email: $('eEmail').value.trim()
+    };
+    if (!dados.ra || !dados.nome || !dados.turma) {
+      alert('RA, nome e turma são obrigatórios.'); return;
+    }
+    if (!e && estudantePorRa(estado.dados, dados.ra)) {
+      alert('Já existe estudante com este RA.'); return;
+    }
+    if (e) {
+      e.nome = dados.nome; e.turma = dados.turma; e.email = dados.email;
+    } else {
+      dados.ativo = true;
+      estado.dados.estudantes.push(dados);
+    }
+    fecharModal();
+    depoisDeMexer('Estudante salvo.');
+  });
+}
+
+function abrirImportacao() {
+  abrirModal('<h2>Importar estudantes (colar lista)</h2>' +
+    '<p class="miudo">Cole uma linha por estudante: <strong>RA, nome, turma, e-mail institucional</strong> ' +
+    '(separado por vírgula, ponto e vírgula ou tabulação; o e-mail pode faltar). ' +
+    'Você confere a prévia e marca o que entra — nada é gravado antes.</p>' +
+    '<textarea id="impTexto" style="min-height:160px" placeholder="2026101, Maria Exemplo, 1ª série A, maria.exemplo@escola.exemplo"></textarea>' +
+    '<p class="linha"><button id="impPrevia">Ver prévia</button>' +
+    '<button class="secundario" id="impCancelar">Cancelar</button></p>' +
+    '<div id="impResultado"></div>');
+  $('impCancelar').addEventListener('click', fecharModal);
+  $('impPrevia').addEventListener('click', previaImportacao);
+}
+
+function previaImportacao() {
+  var linhas = analisarImportacao(estado.dados, $('impTexto').value);
+  if (!linhas.length) {
+    $('impResultado').innerHTML = '<div class="erro">Nenhuma linha reconhecida. Confira o formato.</div>';
+    return;
+  }
+  var novas = linhas.filter(function (l) { return !l.problema; }).length;
+  $('impResultado').innerHTML =
+    '<h3>Prévia: ' + novas + ' novo(s) de ' + linhas.length + ' linha(s)</h3>' +
+    '<div class="rolagem"><table><thead><tr><th>Entrar?</th><th>RA</th><th>Nome</th><th>Turma</th><th>E-mail</th><th>Situação</th></tr></thead><tbody>' +
+    linhas.map(function (l, i) {
+      return '<tr><td><input type="checkbox" class="impCheck" data-i="' + i + '"' +
+        (l.problema ? ' disabled' : ' checked') + ' style="width:auto"></td><td>' + esc(l.ra) +
+        '</td><td>' + esc(l.nome) + '</td><td>' + esc(l.turma) + '</td><td>' + esc(l.email) +
+        '</td><td>' + (l.problema ? '<span class="etiqueta falhou">' + esc(l.problema) + '</span>'
+          : '<span class="etiqueta">novo</span>') + '</td></tr>';
+    }).join('') + '</tbody></table></div>' +
+    '<p class="linha"><button id="impConfirmar">Importar marcados</button></p>';
+  $('impConfirmar').addEventListener('click', function () {
+    var marcados = Array.prototype.map.call(
+      document.querySelectorAll('.impCheck:checked'),
+      function (c) { return linhas[Number(c.getAttribute('data-i'))]; });
+    if (!marcados.length) { alert('Nenhuma linha marcada.'); return; }
+    marcados.forEach(function (l) {
+      estado.dados.estudantes.push({
+        ra: l.ra, nome: l.nome, turma: l.turma, email: l.email, ativo: true
+      });
+    });
+    fecharModal();
+    depoisDeMexer('Importação concluída: ' + marcados.length + ' estudante(s) inserido(s).');
+  });
+}
+
+function salvarConfig() {
+  estado.dados.config.escolaNome = $('cfgEscola').value.trim() || 'Escola de Exemplo';
+  estado.dados.config.maxEscolhas = Number($('cfgMax').value);
+  estado.dados.config.inscricoesAbertas = $('cfgAbertas').checked;
+  depoisDeMexer('Configurações salvas (na memória da demonstração).');
+}
+
+/* ---------- CSV e relatórios ---------- */
+function baixarArquivo(nome, conteudo, tipo) {
+  var blob = new Blob([conteudo], { type: tipo });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nome;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function exportarCsv() {
+  var d = estado.dados;
+  var mapa = mapaEletivas_(d);
+  function cel(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+  var linhas = [['protocolo', 'ra', 'nome', 'turma', 'email', 'prioridade', 'eletiva',
+    'data_hora', 'situacao', 'alocado_em', 'email_status'].join(';')];
+  d.inscricoes.forEach(function (i) {
+    (i.prioridades || []).forEach(function (id, idx) {
+      linhas.push([i.protocolo, i.ra, i.nome, i.turma, i.email, idx + 1,
+        mapa[id] ? mapa[id].titulo : id, i.dataHora, i.status,
+        i.alocadoEletivaId && mapa[i.alocadoEletivaId] ? mapa[i.alocadoEletivaId].titulo : '',
+        i.emailStatus].map(cel).join(';'));
+    });
+  });
+  baixarArquivo('inscricoes-eletivas.csv', '\ufeff' + linhas.join('\n'),
+    'text/csv;charset=utf-8');
+}
+
+function gerarRelatorio() {
+  var d = estado.dados;
+  var mapa = mapaEletivas_(d);
+  var tipo = $('relTipo').value;
+  var el = mapa[$('relEletiva').value];
+  if (!el && tipo !== 'espera') { alert('Cadastre uma eletiva primeiro.'); return; }
+  var corpo = '';
+  if (tipo === 'planejamento') {
+    corpo = cabecalhoImpressao('Planejamento da eletiva') +
+      '<p style="font-size:13px"><strong>Eletiva:</strong> ' + esc(el.titulo) +
+      ' · <strong>Professor(a):</strong> ' + esc(el.professor) +
+      ' · <strong>Horário:</strong> ' + esc(horarioTexto_(el)) +
+      ' · <strong>Vagas:</strong> ' + el.vagas +
+      ' · <strong>Turmas:</strong> ' +
+      esc(el.turmasPermitidas && el.turmasPermitidas.length
+        ? el.turmasPermitidas.join(', ') : 'TODAS') + '</p>' +
+      (el.descricao ? '<p><strong>Descrição:</strong> ' + esc(el.descricao) + '</p>' : '') +
+      (el.objetivos ? '<p><strong>Objetivos:</strong> ' + esc(el.objetivos) + '</p>' : '') +
+      (el.metodologia ? '<p><strong>Metodologia:</strong> ' + esc(el.metodologia) + '</p>' : '') +
+      (el.habilidades ? '<p><strong>Habilidades:</strong> ' + esc(el.habilidades) + '</p>' : '') +
+      '<table><thead><tr><th>Data</th><th>Atividade planejada</th></tr></thead><tbody>' +
+      (el.cronograma || []).map(function (c) {
+        return '<tr><td>' + esc(c.data) + '</td><td>' + esc(c.atividade) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  } else if (tipo === 'espera') {
+    var espera = d.inscricoes.filter(function (i) { return i.status === 'lista de espera'; })
+      .sort(function (a, b) { return (a.esperaPosicao || 0) - (b.esperaPosicao || 0); });
+    corpo = cabecalhoImpressao('Lista de espera — todas as eletivas') +
+      '<table><thead><tr><th>Posição</th><th>Estudante</th><th>Turma</th><th>Prioridades</th></tr></thead><tbody>' +
+      espera.map(function (i) {
+        return '<tr><td>' + (i.esperaPosicao || '') + '</td><td>' + esc(i.nome) + ' (RA ' + esc(i.ra) +
+          ')</td><td>' + esc(i.turma) + '</td><td>' +
+          (i.prioridades || []).map(function (id, idx) {
+            return (idx + 1) + 'ª ' + esc(mapa[id] ? mapa[id].titulo : id);
+          }).join('<br>') +
+          '</td></tr>';
+      }).join('') + '</tbody></table>' +
+      (espera.length ? '' : '<p style="font-size:12px">Ninguém em lista de espera. ' +
+        'Rode a alocação na aba Alocação para gerar a lista.</p>');
+  } else {
+    var alocados = d.inscricoes.filter(function (i) {
+      return i.status === 'alocado' && i.alocadoEletivaId === el.id;
+    }).sort(function (a, b) { return a.nome.localeCompare(b.nome); });
+    var titulo = tipo === 'frequencia' ? 'Lista de frequência' : 'Lista de assinatura';
+    corpo = cabecalhoImpressao(titulo) +
+      '<p style="font-size:13px"><strong>Eletiva:</strong> ' + esc(el.titulo) +
+      ' · <strong>Professor(a):</strong> ' + esc(el.professor) +
+      ' · <strong>Horário:</strong> ' + esc(horarioTexto_(el)) + '</p>' +
+      '<table><thead><tr><th>#</th><th>Estudante</th><th>Turma</th>' +
+      (tipo === 'frequencia'
+        ? '<th>__/__</th><th>__/__</th><th>__/__</th><th>__/__</th><th>__/__</th><th>__/__</th><th>__/__</th><th>__/__</th>'
+        : '<th style="width:40%">Assinatura</th>') +
+      '</tr></thead><tbody>' +
+      alocados.map(function (i, idx) {
+        return '<tr><td>' + (idx + 1) + '</td><td>' + esc(i.nome) + '</td><td>' + esc(i.turma) + '</td>' +
+          (tipo === 'frequencia'
+            ? '<td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>'
+            : '<td></td>') + '</tr>';
+      }).join('') + '</tbody></table>' +
+      '<p style="font-size:12px">' + alocados.length + ' estudante(s) alocado(s).' +
+      (alocados.length ? '' : ' Rode a alocação na aba Alocação para preencher esta lista.') + '</p>';
+  }
+  abrirImpressao('Relatório — Eletiva WEB', corpo);
+}
+
+/* ---------- backup e recomeço ---------- */
+function baixarBackup() {
+  baixarArquivo('eletiva-web-demonstracao-backup.json',
+    serializarBackup(estado.dados), 'application/json;charset=utf-8');
+  avisoGeral('Backup baixado: ' + estado.dados.eletivas.length + ' eletiva(s), ' +
+    estado.dados.estudantes.length + ' estudante(s), ' +
+    estado.dados.inscricoes.length + ' inscrição(ões).');
+}
+
+function abrirBackup(arquivo) {
+  if (!arquivo) return;
+  var leitor = new FileReader();
+  leitor.onload = function (e) {
+    try {
+      var dados = lerBackup(e.target.result);
+      estado.dados = dados;
+      estado.estudante = null;
+      estado.escolhas = [];
+      mostrarErro('erroGeral', '');
+      aplicarIdentidade();
+      verComo(estado.papel);
+      avisoGeral('Backup aberto: ' + dados.eletivas.length + ' eletiva(s), ' +
+        dados.estudantes.length + ' estudante(s), ' +
+        dados.inscricoes.length + ' inscrição(ões).');
+    } catch (erro) {
+      mostrarErro('erroGeral', erro.message + ' Nada foi alterado.');
+    }
+  };
+  leitor.readAsText(arquivo);
+}
+
+function recomecar() {
+  if (!confirm('Recomeçar a demonstração? Tudo o que você mexeu volta ao modelo de exemplo. ' +
+      'Se quiser guardar, baixe o backup antes.')) return;
+  estado.dados = dadosExemplo();
+  estado.estudante = null;
+  estado.escolhas = [];
+  $('estRa').value = ''; $('estEmail').value = '';
+  $('resultadoComprovante').innerHTML = '';
+  $('resultadoAlocacao').innerHTML = '';
+  mostrarErro('erroGeral', '');
+  aplicarIdentidade();
+  verComo(estado.papel);
+  avisoGeral('Demonstração recomeçada, com os dados de exemplo.');
+}
+
+/* ---------- ligações ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  $('btnPapelEstudante').addEventListener('click', function () { verComo('estudante'); });
+  $('btnPapelCoordenacao').addEventListener('click', function () { verComo('coordenacao'); });
+  $('abaEstudante').addEventListener('click', function () { trocarAbaEntrada('abaEstudante'); });
+  $('abaComprovante').addEventListener('click', function () { trocarAbaEntrada('abaComprovante'); });
+  $('btnEntrarEstudante').addEventListener('click', entrarEstudante);
+  $('btnConsultar').addEventListener('click', consultarComprovante);
+  $('btnExemploConsulta').addEventListener('click', function () {
+    $('compRa').value = '2026001';
+    $('compProtocolo').value = 'ELT-DEMO0001';
+    consultarComprovante();
+  });
+  $('btnConfirmarInscricao').addEventListener('click', confirmarInscricao);
+  $('btnTrocarEstudante').addEventListener('click', function () {
+    estado.estudante = null;
+    estado.escolhas = [];
+    verComo('estudante');
+  });
+  $('modalFundo').addEventListener('click', function (e) {
+    if (e.target === $('modalFundo')) fecharModal();
+  });
+  document.querySelectorAll('#telaAdmin .abas button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var aba = b.getAttribute('data-aba');
+      document.querySelectorAll('#telaAdmin .abas button').forEach(function (x) {
+        x.classList.toggle('ativa', x === b);
+      });
+      ['inscricoes', 'alocacao', 'eletivas', 'estudantes', 'relatorios', 'config']
+        .forEach(function (nome) {
+          $('aba-' + nome).classList.toggle('oculto', nome !== aba);
+        });
+    });
+  });
+  $('btnCsv').addEventListener('click', exportarCsv);
+  $('btnPrevia').addEventListener('click', previaAlocacao);
+  $('btnExecutarAlocacao').addEventListener('click', executarAlocacao);
+  $('btnNovaEletiva').addEventListener('click', function () { abrirEletiva(null); });
+  $('btnNovoEstudante').addEventListener('click', function () { abrirEstudante(null); });
+  $('btnImportar').addEventListener('click', abrirImportacao);
+  $('btnSalvarConfig').addEventListener('click', salvarConfig);
+  $('btnRelatorio').addEventListener('click', gerarRelatorio);
+  $('btnBaixarBackup').addEventListener('click', baixarBackup);
+  $('btnAbrirBackup').addEventListener('click', function () { $('arquivoBackup').click(); });
+  $('arquivoBackup').addEventListener('change', function (e) {
+    abrirBackup(e.target.files[0]);
+    e.target.value = '';
+  });
+  $('btnRecomecar').addEventListener('click', recomecar);
+  ['estRa', 'estEmail'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') entrarEstudante(); });
+  });
+  aplicarIdentidade();
+  verComo('estudante');
+});
+</script>
+</body>
+</html>
